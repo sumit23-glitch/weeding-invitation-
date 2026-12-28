@@ -1,0 +1,1023 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#031f1a">
+<title>Shima & Inzamamul | Wedding Reception</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#063c30;
+  --dark:#031f1a;
+  --gold:#d9b66f;
+  --lightgold:#f4dfac;
+  --ivory:#fff8e9;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--dark);
+  color:var(--ivory);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+button { font-family:inherit; }
+
+/* BACKGROUND EFFECTS */
+
+#stars,#petals {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.star {
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:var(--lightgold);
+  border-radius:50%;
+  box-shadow:0 0 8px var(--gold);
+  animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity:.2;transform:scale(.7);}
+  to {opacity:1;transform:scale(1.5);}
+}
+
+.petal {
+  position:absolute;
+  top:-30px;
+  color:var(--gold);
+  opacity:.65;
+  font-size:13px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform:translate3d(60px,110vh,0) rotate(500deg);
+    opacity:0;
+  }
+}
+
+/* INTRO SCREEN */
+
+.intro {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  overflow:hidden;
+  padding:20px;
+  background:
+    radial-gradient(ellipse at 50% 35%,#145641,#063c30 45%,#031b17 100%);
+  transition:opacity 1.2s,visibility 1.2s;
+}
+
+.intro.hide {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.moon {
+  position:absolute;
+  top:9%;
+  right:15%;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  box-shadow:-15px 8px 0 var(--gold);
+  transform:rotate(-25deg);
+  filter:drop-shadow(0 0 12px var(--gold));
+}
+
+.intro-heading {
+  text-align:center;
+  margin-bottom:35px;
+  z-index:2;
+  max-width:100%;
+}
+
+.intro-heading .arabic {
+  font-family:'Amiri',serif;
+  font-size:30px;
+  color:var(--lightgold);
+  direction:rtl;
+}
+
+.intro-heading p {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  line-height:1.8;
+}
+
+/* ENVELOPE */
+
+.envelope-wrap {
+  position:relative;
+  width:min(350px,85vw);
+  height:225px;
+  perspective:1100px;
+  z-index:3;
+}
+
+.envelope {
+  position:absolute;
+  inset:0;
+  background:#e7d4a8;
+  border-radius:4px;
+  box-shadow:0 25px 65px #0009;
+}
+
+.envelope::before {
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid #aa8a4c;
+  z-index:8;
+  pointer-events:none;
+}
+
+.letter {
+  position:absolute;
+  width:84%;
+  height:94%;
+  left:8%;
+  bottom:3%;
+  background:#fff9eb;
+  color:#174c3b;
+  text-align:center;
+  z-index:2;
+  padding:24px 8px;
+  transition:transform 1.5s ease .4s;
+}
+
+.letter .mini {
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.letter strong {
+  display:block;
+  font-family:'Great Vibes',cursive;
+  font-size:34px;
+  font-weight:400;
+  margin:17px 0 10px;
+}
+
+.letter .date {
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;
+}
+
+.env-left,.env-right,.env-bottom {
+  position:absolute;
+  inset:0;
+  z-index:4;
+}
+
+.env-left {
+  background:#d8c294;
+  clip-path:polygon(0 0,52% 52%,0 100%);
+}
+
+.env-right {
+  background:#cbb582;
+  clip-path:polygon(100% 0,48% 52%,100% 100%);
+}
+
+.env-bottom {
+  background:#e0cda3;
+  clip-path:polygon(0 100%,50% 43%,100% 100%);
+}
+
+.flap {
+  position:absolute;
+  inset:0;
+  background:#f1dfb7;
+  clip-path:polygon(0 0,100% 0,50% 68%);
+  transform-origin:top center;
+  transition:transform 1s ease,z-index 0s 1s;
+  z-index:6;
+  backface-visibility:hidden;
+}
+
+.seal {
+  position:absolute;
+  left:50%;
+  top:45%;
+  transform:translate(-50%,-50%);
+  z-index:9;
+  width:59px;
+  height:59px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#f7e4b3;
+  border:2px solid var(--gold);
+  background:radial-gradient(circle,#a5362b,#641a18);
+  box-shadow:0 4px 15px #0005;
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+  transition:.3s;
+}
+
+.envelope-wrap.open .flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.envelope-wrap.open .seal {
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.4);
+}
+
+.envelope-wrap.open .letter {
+  transform:translateY(-125px);
+}
+
+.open-btn {
+  z-index:4;
+  margin-top:65px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  background:transparent;
+  padding:15px 28px;
+  letter-spacing:2px;
+  font-size:11px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.open-btn:hover {
+  background:var(--gold);
+  color:var(--dark);
+}
+
+.intro-note {
+  color:#cbbd99;
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;
+  text-align:center;
+  margin-top:23px;
+}
+
+/* MAIN INVITATION */
+
+.invitation {
+  display:none;
+  position:relative;
+  z-index:1;
+  width:min(780px,100%);
+  margin:auto;
+  padding:35px 16px;
+  animation:reveal 1.5s ease;
+}
+
+.invitation.show { display:block; }
+
+@keyframes reveal {
+  from {opacity:0;transform:translateY(30px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+/* MUGHAL ARCH */
+
+.arch {
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:80px 28px 55px;
+  background:
+    radial-gradient(ellipse at top,#125c45,#063c30 58%,#032b23);
+  border:1px solid var(--gold);
+  box-shadow:0 20px 80px #0008;
+  border-radius:48% 48% 4px 4px / 14% 14% 4px 4px;
+}
+
+.arch::before {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid #d9b66f88;
+  border-radius:48% 48% 2px 2px / 14% 14% 2px 2px;
+  pointer-events:none;
+}
+
+.arch::after {
+  content:"";
+  position:absolute;
+  inset:22px;
+  border:1px dashed #d9b66f35;
+  border-radius:48% 48% 2px 2px / 14% 14% 2px 2px;
+  pointer-events:none;
+}
+
+.arch-content {
+  position:relative;
+  z-index:2;
+}
+
+.corner {
+  position:absolute;
+  color:var(--gold);
+  font-size:25px;
+  opacity:.85;
+  z-index:3;
+}
+
+.corner.one {top:25px;left:25px;}
+.corner.two {top:25px;right:25px;}
+.corner.three {bottom:20px;left:25px;}
+.corner.four {bottom:20px;right:25px;}
+
+.top-ornament {
+  color:var(--gold);
+  font-size:21px;
+  letter-spacing:10px;
+  margin-bottom:25px;
+}
+
+.bismillah {
+  font-family:'Amiri',serif;
+  font-size:clamp(27px,6vw,42px);
+  color:var(--lightgold);
+  direction:rtl;
+  line-height:1.8;
+  margin:0 auto 10px;
+  max-width:100%;
+  overflow-wrap:break-word;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:clamp(8px,2vw,10px);
+  letter-spacing:clamp(1px,.35vw,2.5px);
+  text-transform:uppercase;
+  max-width:100%;
+  padding:0 12px;
+  margin:12px auto;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+
+.divider {
+  color:var(--gold);
+  letter-spacing:7px;
+  font-size:17px;
+  margin:27px 0;
+}
+
+.invite-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(20px,4vw,25px);
+  line-height:1.55;
+  color:#f2e8d3;
+  margin:28px auto;
+  max-width:500px;
+}
+
+.name {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(43px,9vw,76px);
+  font-weight:400;
+  color:var(--lightgold);
+  line-height:1.35;
+  margin:15px auto 0;
+  max-width:100%;
+  overflow-wrap:break-word;
+}
+
+.parent-label {
+  font-size:10px;
+  color:#cdbd99;
+  letter-spacing:2px;
+  margin-top:12px;
+}
+
+.parent-name {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold);
+  font-size:clamp(19px,4vw,24px);
+  margin-top:5px;
+  line-height:1.5;
+}
+
+.ampersand {
+  font-family:'Great Vibes',cursive;
+  color:var(--ivory);
+  font-size:46px;
+  margin:4px 0;
+}
+
+.event-title {
+  display:inline-block;
+  border-top:1px solid var(--gold);
+  border-bottom:1px solid var(--gold);
+  color:var(--lightgold);
+  letter-spacing:3px;
+  font-size:11px;
+  padding:12px 22px;
+  margin-top:10px;
+}
+
+/* DETAILS */
+
+.details {
+  max-width:510px;
+  margin:35px auto;
+  padding:22px 12px;
+  border-top:1px solid #d9b66f88;
+  border-bottom:1px solid #d9b66f88;
+}
+
+.detail {margin:19px 0;}
+
+.detail-label {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.detail-value {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(21px,4vw,27px);
+  color:var(--ivory);
+  margin-top:5px;
+  line-height:1.5;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+  max-width:500px;
+  margin:35px auto;
+}
+
+.countdown-title {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:17px;
+}
+
+.timer {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.time-box {
+  min-width:65px;
+  padding:12px 8px;
+  border:1px solid #d9b66f88;
+  background:#032b2380;
+}
+
+.time-box strong {
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  color:var(--lightgold);
+  font-weight:500;
+}
+
+.time-box span {
+  display:block;
+  font-size:8px;
+  letter-spacing:1px;
+  color:var(--gold);
+}
+
+/* FAMILY MESSAGE */
+
+.family-message {
+  max-width:540px;
+  margin:38px auto;
+  padding:25px 18px;
+  border:1px solid #d9b66f66;
+  background:linear-gradient(135deg,#0a4938aa,#032b2388);
+}
+
+.family-message h2 {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--lightgold);
+  font-weight:500;
+  font-size:29px;
+  margin:0 0 15px;
+}
+
+.family-message p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+  line-height:1.6;
+  color:#eee1c8;
+  margin:0;
+}
+
+/* DUA */
+
+.dua {
+  max-width:570px;
+  margin:40px auto 20px;
+}
+
+.dua-arabic {
+  font-family:'Amiri',serif;
+  color:var(--lightgold);
+  font-size:clamp(22px,5vw,33px);
+  line-height:2;
+  direction:rtl;
+}
+
+.dua-english {
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+  line-height:1.5;
+  color:#e9ddc4;
+  font-style:italic;
+}
+
+/* CLOSING */
+
+.closing {
+  text-align:center;
+  padding:48px 20px 35px;
+  margin-top:25px;
+  border-top:1px solid #d9b66f88;
+  position:relative;
+}
+
+.closing .crescent {
+  font-size:42px;
+  color:var(--gold);
+  text-shadow:0 0 20px #d9b66f88;
+}
+
+.closing h2 {
+  font-family:'Great Vibes',cursive;
+  color:var(--lightgold);
+  font-size:48px;
+  font-weight:400;
+  margin:15px 0;
+}
+
+.closing p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  color:#e9ddc4;
+  line-height:1.5;
+}
+
+.footer-small {
+  margin-top:25px;
+  color:#d0c09c;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* LANTERNS */
+
+.lantern {
+  position:fixed;
+  top:0;
+  z-index:0;
+  width:27px;
+  height:65px;
+  border:1px solid #c69d55;
+  border-radius:7px 7px 13px 13px;
+  background:linear-gradient(#e6c36f55,#d6a64b11);
+  box-shadow:0 0 22px #d8b77722;
+  animation:sway 4s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+
+.lantern::before {
+  content:"";
+  position:absolute;
+  width:1px;
+  height:45px;
+  background:var(--gold);
+  bottom:100%;
+  left:50%;
+}
+
+.lantern::after {
+  content:"✦";
+  position:absolute;
+  top:15px;
+  left:7px;
+  color:var(--gold);
+  font-size:13px;
+  text-shadow:0 0 10px var(--gold);
+}
+
+.lantern.left {left:6%;}
+.lantern.right {right:6%;animation-delay:1s;}
+
+@keyframes sway {
+  from {transform:rotate(-5deg);}
+  to {transform:rotate(5deg);}
+}
+
+/* ACTION BUTTONS */
+
+.actions {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:30px 0;
+}
+
+.actions button,.action-link {
+  display:inline-block;
+  text-decoration:none;
+  text-align:center;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:13px 19px;
+  font-size:10px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.actions button:hover,.action-link:hover {
+  background:var(--gold);
+  color:var(--dark);
+}
+
+.action-link {
+  font-family:'Poppins',sans-serif;
+}
+
+@media(max-width:500px) {
+  .invitation {padding:18px 9px;}
+  .arch {padding:72px 19px 45px;}
+  .arch::before {inset:9px;}
+  .arch::after {inset:16px;}
+  .name {font-size:clamp(40px,10vw,55px);}
+  .parent-name {font-size:19px;}
+  .invite-text {font-size:20px;}
+  .detail-value {font-size:22px;}
+  .lantern {transform:scale(.8);}
+  .moon {right:12%;width:48px;height:48px;}
+  .family-message p {font-size:19px;}
+}
+
+@media print {
+  body {background:white;}
+  #stars,#petals,.intro,.lantern,.actions {display:none!important;}
+  .invitation {display:block!important;margin:0;padding:0;}
+  .arch {
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+    box-shadow:none;
+  }
+  .countdown {display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="petals"></div>
+<div class="lantern left"></div>
+<div class="lantern right"></div>
+
+<!-- OPENING ENVELOPE -->
+
+<section class="intro" id="intro">
+  <div class="moon"></div>
+
+  <div class="intro-heading">
+    <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <p>A NIGHT OF BLESSINGS & CELEBRATION</p>
+  </div>
+
+  <div class="envelope-wrap" id="envelope">
+    <div class="envelope">
+      <div class="letter">
+        <div class="mini">A ROYAL INVITATION</div>
+        <strong>Shima & Inzamamul</strong>
+        <div class="date">20 January 2027</div>
+      </div>
+
+      <div class="env-left"></div>
+      <div class="env-right"></div>
+      <div class="env-bottom"></div>
+      <div class="flap"></div>
+      <div class="seal">S ✦ I</div>
+    </div>
+  </div>
+
+  <button class="open-btn" id="openButton" onclick="openInvitation()">
+    OPEN YOUR INVITATION ✦
+  </button>
+
+  <div class="intro-note">
+    A beautiful beginning, by the grace of Allah
+  </div>
+</section>
+
+<!-- MAIN INVITATION -->
+
+<main class="invitation" id="invitation">
+
+<section class="arch">
+
+  <span class="corner one">❈</span>
+  <span class="corner two">❈</span>
+  <span class="corner three">❈</span>
+  <span class="corner four">❈</span>
+
+  <div class="arch-content">
+
+    <div class="top-ornament">✦ ❖ ✦</div>
+
+    <div class="bismillah">
+      بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+    </div>
+
+    <div class="eyebrow">
+      IN THE NAME OF ALLAH, THE MOST GRACIOUS
+    </div>
+
+    <div class="divider">✦ ━━━ ❖ ━━━ ✦</div>
+
+    <div class="eyebrow">TOGETHER WITH THEIR FAMILIES</div>
+
+    <p class="invite-text">
+      With immense joy and gratitude to Almighty Allah,
+      we request the honour of your presence at the
+      wedding reception of
+    </p>
+
+    <h1 class="name">Shima Begum</h1>
+    <div class="parent-label">DAUGHTER OF</div>
+    <div class="parent-name">Subar Ali & Saiyada Begum</div>
+
+    <div class="ampersand">&</div>
+
+    <h1 class="name">Inzamamul Hoque</h1>
+    <div class="parent-label">SON OF</div>
+    <div class="parent-name">Hanif Uddin Ahmed & Asiya Ahmed</div>
+
+    <div class="divider">✦ ━━━ ❖ ━━━ ✦</div>
+
+    <div class="event-title">WEDDING RECEPTION</div>
+
+    <!-- EVENT DETAILS -->
+
+    <div class="details">
+
+      <div class="detail">
+        <div class="detail-label">DATE</div>
+        <div class="detail-value">Wednesday, 20th January 2027</div>
+      </div>
+
+      <div class="detail">
+        <div class="detail-label">TIME</div>
+        <div class="detail-value">5:00 PM onwards</div>
+      </div>
+
+      <div class="detail">
+        <div class="detail-label">VENUE</div>
+        <div class="detail-value">
+          Bride's Home<br>
+          Bilasipara, Kukurirpar<br>
+          Ward No. 7
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COUNTDOWN -->
+
+    <div class="countdown">
+      <div class="countdown-title">
+        COUNTDOWN TO THE CELEBRATION
+      </div>
+
+      <div class="timer">
+        <div class="time-box">
+          <strong id="days">00</strong>
+          <span>DAYS</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="hours">00</strong>
+          <span>HOURS</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="minutes">00</strong>
+          <span>MINUTES</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="seconds">00</strong>
+          <span>SECONDS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">✦ ━━━ ❖ ━━━ ✦</div>
+
+    <!-- FAMILY MESSAGE -->
+
+    <div class="eyebrow">A MESSAGE FROM THE FAMILIES</div>
+
+    <div class="family-message">
+      <h2>With Warm Hearts</h2>
+      <p>
+        As our families come together to celebrate this
+        beautiful occasion, we would be honoured by your
+        presence and blessings. Your company will make
+        this joyful gathering even more memorable.
+      </p>
+    </div>
+
+    <div class="divider">✦ ━━━ ❖ ━━━ ✦</div>
+
+    <!-- ISLAMIC DUA -->
+
+    <div class="eyebrow">A PRAYER FOR THE COUPLE</div>
+
+    <div class="dua">
+      <div class="dua-arabic">
+        بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+      </div>
+
+      <p class="dua-english">
+        "May Allah bless you both, shower His blessings upon you,
+        and unite you in goodness."
+      </p>
+    </div>
+
+    <div class="divider">✦ ━━━ ❖ ━━━ ✦</div>
+
+    <!-- CLOSING -->
+
+    <div class="closing">
+      <div class="crescent">☾</div>
+
+      <h2>Until We Meet</h2>
+
+      <p>
+        Your presence will be our greatest blessing.<br>
+        We look forward to celebrating this special day with you.
+      </p>
+
+      <div class="footer-small">
+        WITH LOVE & WARM REGARDS<br>
+        THE FAMILIES OF SHIMA & INZAMAMUL
+      </div>
+
+      <div class="top-ornament" style="margin-top:30px;">
+        ✦ ❖ ☾ ❖ ✦
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INTERACTIVE BUTTONS -->
+
+<div class="actions">
+
+  <button onclick="shareInvitation()">
+    SHARE INVITATION ↗
+  </button>
+
+  <button onclick="addToCalendar()">
+    ADD TO CALENDAR ♡
+  </button>
+
+  <a class="action-link"
+     href="https://www.google.com/maps/search/?api=1&query=Bride%27s+Home%2C+Kukurirpar%2C+Bilasipara%2C+Ward+No.+7%2C+Assam%2C+India"
+     target="_blank"
+     rel="noopener">
+    GET DIRECTIONS ↗
+  </a>
+
+  <button onclick="window.print()">
+    PRINT / SAVE PDF
+  </button>
+
+</div>
+
+</main>
+
+<script>
+
+/* OPEN ENVELOPE */
+
+function openInvitation() {
+  const envelope = document.getElementById('envelope');
+  const intro = document.getElementById('intro');
+  const invitation = document.getElementById('invitation');
+  const button = document.getElementById('openButton');
+
+  button.disabled = true;
+  button.textContent = 'OPENING YOUR INVITATION...';
+
+  envelope.classList.add('open');
+
+  setTimeout(() => {
+    intro.classList.add('hide');
+    invitation.classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  },1900);
+}
+
+/* SHARE INVITATION */
+
+async function shareInvitation() {
+  const data = {
+    title:'Shima & Inzamamul - Wedding Reception',
+    text:'You are cordially invited to the wedding reception of Shima Begum and Inzamamul Hoque on 20 January 2027 at 5 PM onwards. We look forward to your presence!',
+    url:window.location.href
+  };
+
+  try {
+    if(navigator.share) {
+      await navigator.share(data);
+    } else {
+      await navigator.clipboard.writeText(
+        data.text + '\n' + data.url
+      );
+      alert('Invitation details copied!');
+    }
+  } catch(error) {
+    if(error.name !== 'AbortError') {
+      alert('Please copy the website address from your browser.');
+    }
+  }
+}
+
+/* ADD TO CALENDAR */
+
+function addToCalendar() {
+
+  const event = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Wedding Invitation//EN',
+    'BEGIN:VEVENT',
+    'UID:shima-inzamamul-wedding-2027',
+    'DTSTAMP:20261228T000000Z',
+    'DTSTART:20270120T170000',
+    'DTEND:20270120T220000',
+    'SUMMARY:Wedding Reception - Shima & Inzamamul',
+    'DESCRIPTION:Wedding reception of Shima Begum and Inzamamul Hoque. Your presence will be our greatest blessing.',
+    'LOCATION:Bride\\'s Home, Kukurirpar, Bilasipara, Ward No. 7, Assam, India',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  const blob = new Blob([event], {
+    type:'text/calendar;charset=utf-8'
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'Shima-Inzamamul-Wedding.ics';
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+/* STAR GENERATOR */
+
+const starContainer = document.getElementById('stars');
+
+for(l
